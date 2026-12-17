@@ -1,5 +1,6 @@
 package com.topaz.transacciones.service;
 
+import com.topaz.transacciones.entity.EstadoTransaccion;
 import com.topaz.transacciones.entity.Transaccion;
 import com.topaz.transacciones.exception.EstadoInvalidoException;
 import com.topaz.transacciones.exception.NoEncontradaException;
@@ -29,7 +30,7 @@ public class TransaccionService {
     }
 
     private void validarEstado(Transaccion transaccion) {
-        if (!transaccion.getEstado().equals("APROBADA")) {
+        if (!transaccion.getEstado().equals(EstadoTransaccion.APROBADA)) {
             throw new EstadoInvalidoException("Solo se pueden reversar transaccciones aprobadas");
         }
     }

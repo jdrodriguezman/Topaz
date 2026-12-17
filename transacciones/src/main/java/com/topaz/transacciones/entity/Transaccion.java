@@ -19,7 +19,10 @@ public class Transaccion {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private BigDecimal monto;
-    private String estado;
+    @Enumerated(EnumType.STRING)
+    private EstadoTransaccion estado;
     private LocalDateTime fechaCreacion;
+    @Version
     private Long version;
 }
+
