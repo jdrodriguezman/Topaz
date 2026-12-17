@@ -1,23 +1,22 @@
 package com.topaz.transacciones.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.persistence.*;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
 @Table
-@Data
+@Setter
+@Getter
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Transaccion {
 
     @Id
-    private Long id1;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private BigDecimal monto;
     private String estado;
